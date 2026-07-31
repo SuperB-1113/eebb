@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="theme-color" content="#fff8f4" />
+  <title>今天怎么过｜今日安排</title>
+  <style>
+    :root{
+      --bg:#fff8f4;
+      --card:#ffffff;
+      --text:#2f2a28;
+      --muted:#7a706c;
+      --line:#eadfd9;
+      --accent:#f08d82;
+      --soft:#fff0eb;
+      --good:#e9f6ee;
+      --blue:#eef6ff;
+      --shadow:0 14px 36px rgba(92,64,48,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 0%, #ffe7df 0, transparent 32%),
+        radial-gradient(circle at 95% 12%, #fff0d9 0, transparent 30%),
+        var(--bg);
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    }
+    .wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+    .hero{
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(255,255,255,.95);
+      border-radius:26px;
+      padding:24px 20px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(10px);
+    }
+    .eyebrow{font-size:13px;color:var(--muted);letter-spacing:.08em}
+    h1{margin:8px 0 10px;font-size:28px;line-height:1.25}
+    .lead{margin:0;color:var(--muted);line-height:1.75;font-size:16px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+      background:var(--soft);border:1px solid #f6d6cc;border-radius:999px;
+      padding:8px 12px;font-size:13px;color:#8c5a52
+    }
+    .card{
+      margin-top:16px;background:var(--card);border:1px solid var(--line);
+      border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(92,64,48,.07)
+    }
+    .step{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+    .num{
+      width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+      background:var(--soft);color:#9a5d55;font-weight:700;font-size:14px;flex:0 0 auto
+    }
+    h2{font-size:18px;margin:0}
+    .hint{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.6}
+    .options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    button{
+      font:inherit;cursor:pointer;border:none;transition:.18s ease;
+      -webkit-tap-highlight-color:transparent
+    }
+    .opt{
+      padding:14px 10px;border-radius:16px;background:#fff;border:1px solid var(--line);
+      color:var(--text);min-height:82px;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:6px
+    }
+    .opt .emoji{font-size:24px}
+    .opt small{color:var(--muted);font-size:12px;text-align:center;line-height:1.45}
+    .opt:hover{transform:translateY(-1px);border-color:#e9b8ae}
+    .opt.active{background:var(--soft);border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,141,130,.12)}
+    .primary{
+      width:100%;margin-top:16px;padding:15px 18px;border-radius:16px;
+      background:linear-gradient(135deg,var(--accent),#f2a06f);
+      color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 24px rgba(240,141,130,.25)
+    }
+    .primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+    .result{display:none}
+    .result.show{display:block;animation:rise .28s ease}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .tag{
+      display:inline-flex;align-items:center;border-radius:999px;padding:7px 10px;
+      background:var(--good);color:#3f7452;font-size:12px;font-weight:700
+    }
+    .plan-title{font-size:22px;margin:8px 0 4px}
+    .reason{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+    .timeline{margin-top:16px;border-left:2px solid #f0d5cd;padding-left:16px}
+    .item{position:relative;padding:0 0 16px 8px}
+    .item::before{
+      content:"";position:absolute;left:-23px;top:5px;width:10px;height:10px;border-radius:50%;
+      background:var(--accent);box-shadow:0 0 0 4px #fff0eb
+    }
+    .time{font-weight:800;font-size:14px;color:#9b5b53}
+    .what{margin-top:4px;line-height:1.65}
+    .note,.course-box,.duo-box,.choice-box{
+      margin-top:14px;padding:14px;border-radius:16px;font-size:14px;line-height:1.7
+    }
+    .note{background:#faf7f5;color:var(--muted)}
+    .course-box{background:#fff7f2;border:1px solid #f2d8cf}
+    .course-box strong,.duo-box strong,.choice-box strong{display:block;margin-bottom:7px}
+    .course-box p,.duo-box p,.choice-box p{margin:0;color:var(--muted)}
+    .course-list{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+    .course-list li{margin:4px 0}
+    .duo-box{background:#f4fbf6;border:1px solid #d8ebdd}
+    .duo-box strong{color:#3f7452}
+    .choice-box{background:#f6f8ff;border:1px solid #e1e6f4}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .secondary{
+      padding:13px;border-radius:14px;background:#fff;border:1px solid var(--line);
+      color:var(--text);font-weight:600
+    }
+    .secondary:hover{background:#fff8f4}
+    .copy-status{min-height:20px;margin-top:8px;text-align:center;font-size:13px;color:#547961}
+    .footer{margin-top:14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.65}
+    @media (max-width:560px){
+      .options{grid-template-columns:1fr}
+      .opt{min-height:64px;flex-direction:row;justify-content:flex-start;padding:12px 14px}
+      .opt .emoji{font-size:22px}
+      .actions{grid-template-columns:1fr}
+      h1{font-size:25px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">TODAY'S LITTLE PLAN</div>
+      <h1>宝宝，看看今天想怎么过 🤍</h1>
+      <p class="lead">今天从 9:30 开始，按照比较正常、舒服的节奏来。先选一下现在的状态，再看看白天和晚上更想怎样安排。</p>
+      <div class="pill">以下时间都是你那边的时间</div>
+    </section>
+
+    <section class="card">
+      <div class="step"><div class="num">1</div><h2>现在身体更接近哪一种？</h2></div>
+      <p class="hint">只选现在最接近的感觉就好，后面仍然可以随时调整。</p>
+      <div class="options">
+        <button class="opt" data-group="body" data-value="uncomfortable"><span class="emoji">🫧</span><strong>有些不舒服</strong><small>安排得轻一点</small></button>
+        <button class="opt" data-group="body" data-value="okay"><span class="emoji">🌿</span><strong>身体还可以</strong><small>安排一点轻松活动</small></button>
+        <button class="opt" data-group="body" data-value="good"><span class="emoji">🌞</span><strong>精神挺好的</strong><small>可以按正常节奏来</small></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="step"><div class="num">2</div><h2>今天更想怎么活动一下？</h2></div>
+      <p class="hint">这里只选一个大方向，不是必须完成的承诺；到了时间仍然可以改。</p>
+      <div class="options">
+        <button class="opt" data-group="movement" data-value="outside"><span class="emoji">☀️</span><strong>下午出去透气</strong><small>散步、咖啡店或晒晒太阳</small></button>
+        <button class="opt" data-group="movement" data-value="evening"><span class="emoji">🧘‍♀️</span><strong>晚上想去活动</strong><small>到时再在健身或舞蹈中选</small></button>
+        <button class="opt" data-group="movement" data-value="rest"><span class="emoji">🌙</span><strong>今天不安排运动</strong><small>把时间留给别的事情</small></button>
+      </div>
+      <button class="primary" id="makePlan" disabled>帮我安排今天</button>
+    </section>
+
+    <section class="card result" id="resultCard">
+      <span class="tag">按今天的状态慢慢推进</span>
+      <h2 class="plan-title" id="planTitle">今天的建议</h2>
+      <p class="reason" id="planReason"></p>
+
+      <div class="timeline" id="timeline"></div>
+
+      <div class="course-box">
+        <strong>🧩 15:00–16:00｜今天的课程：一起把方法继续往前推进</strong>
+        <p>这一小时不只是听讲，而是讲解、讨论和形成具体结果：</p>
+        <ol class="course-list">
+          <li><strong>15:00–15:25：</strong>我讲解我们的方法框架和核心设计。</li>
+          <li><strong>15:25–15:50：</strong>我们一起讨论目前还有哪些问题，以及可以怎样改进。</li>
+          <li><strong>15:50–16:00：</strong>整理今天讨论出的关键问题和改进方向。</li>
+          <li>如果结束后时间和状态都足够，再用几分钟决定后续分工；不为了凑时长拖堂。</li>
+        </ol>
+      </div>
+
+      <div class="duo-box">
+        <strong>🟢 今天的轻量固定项：多邻国</strong>
+        <p id="duoNote">今天累计完成 30–60 分钟即可，可以拆成几段，不需要专门腾出一整块时间。</p>
+      </div>
+
+      <div class="choice-box">
+        <strong>今天的活动说明</strong>
+        <p id="movementNote">活动方式按照今天的状态来选。身体舒服就正常安排，不舒服就及时减轻，不需要为了完成计划而硬撑。</p>
+      </div>
+
+      <div class="actions">
+        <button class="secondary" id="lighterBtn">换成更轻松一点</button>
+        <button class="secondary" id="copyBtn">复制今天的安排</button>
+      </div>
+      <div class="copy-status" id="copyStatus"></div>
+    </section>
+
+    <div class="footer">今天把自己的事情和课程讨论各推进一点就很好，具体节奏可以随时调整。</div>
+  </main>
+
+  <script>
+    const state = { body:null, movement:null };
+    const makePlan = document.getElementById('makePlan');
+    const resultCard = document.getElementById('resultCard');
+    const planTitle = document.getElementById('planTitle');
+    const planReason = document.getElementById('planReason');
+    const timeline = document.getElementById('timeline');
+    const duoNote = document.getElementById('duoNote');
+    const movementNote = document.getElementById('movementNote');
+    const copyStatus = document.getElementById('copyStatus');
+
+    document.querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const group = btn.dataset.group;
+        document.querySelectorAll(`[data-group="${group}"]`).forEach(x=>x.classList.remove('active'));
+        btn.classList.add('active');
+        state[group] = btn.dataset.value;
+        makePlan.disabled = !(state.body && state.movement);
+      });
+    });
+
+    const courseText = '15:00–16:00：我先讲解我们的方法框架和设计；然后一起讨论现有问题与改进方向，并记录具体结论。若时间和状态都足够，再用最后 10 分钟决定后续分工；否则不拖堂，留到下一次。';
+
+    function getPlan(){
+      const uncomfortable = state.body === 'uncomfortable';
+      const movement = state.movement;
+
+      let title = '';
+      let reason = '';
+      let items = [
+        ['09:30–10:00','起床、洗漱、喝点水，再吃一点简单的东西，慢慢进入今天。'],
+        ['10:00–10:30','做一点轻松的小事，也可以先完成一小段多邻国。'],
+        ['10:30–12:00','把时间留给自己：可以做手账、看一本书；如果愿意，也可以尝试自己做一顿菜，正好作为今天的午饭。'],
+        ['12:00–13:00','吃午饭，慢慢吃，不着急开始下一件事情。'],
+        ['13:00–13:30','饭后休息一会儿，收拾一下，再准备出门。']
+      ];
+      let duo = '';
+      let movementText = '';
+
+      if(movement === 'outside'){
+        title = uncomfortable ? '今天先慢一点，舒服了再出去透透气' : '今天走“下午出门 + 一次有效讨论”路线';
+        reason = uncomfortable
+          ? '今天出去不是为了完成运动量，只是等身体舒服一些后换个环境；如果一直不舒服，直接留在家里也可以。'
+          : '昨晚已经健身，今天不再安排高强度活动；下午简单出门，让身体和心情都有一点空间。';
+
+        items.push(
+          ['13:30–14:30', uncomfortable
+            ? '出门换换环境，可以在附近慢慢走一小会儿，或者去舒服的咖啡店坐着；如果身体不舒服，就缩短时间、早点回来。'
+            : '出门散散步、晒晒太阳，或者找一家舒服的咖啡店坐着，给下午换一个环境。'],
+          ['14:30–15:00','找一个舒服的位置坐下来、喝点水，也可以处理一点多邻国，准备进入课程。'],
+          ['15:00–16:00','课程推进：我先讲解方法框架与设计，再一起讨论现有问题和改进方向，最后整理出今天的具体结论。'],
+          ['16:00–16:10','如果讨论顺利、状态也足够，再简单确认后续的具体分工；否则今天先停在已经形成的结论这里。'],
+          ['17:00–18:00','吃晚饭，选择热乎、舒服的食物。'],
+          ['18:30–20:30','今天下午已经出过门，晚上不再要求运动。想做手账、看剧或安静休息都可以。'],
+          ['21:30–22:00','泡脚、洗澡和简单收拾。'],
+          ['23:00–23:30','上床准备睡觉。']
+        );
+        duo = '可以在上午先做一小段，出门后或咖啡店里再补一段，累计 30–60 分钟即可。';
+        movementText = '下午只安排散步、晒太阳或换个环境，不安排爬山。晚上默认不再运动；身体和心情都很好时，也只把额外活动当作临时选择。';
+      }
+
+      if(movement === 'evening'){
+        title = uncomfortable ? '今天白天先恢复，晚上再看身体' : '今天走“白天留白 + 晚上活动”路线';
+        reason = uncomfortable
+          ? '现在不需要决定晚上一定要去。先把白天过舒服，到傍晚再重新感受身体。'
+          : '昨晚已经健身，所以今晚即使想动，也只安排轻量活动，不重复追求强度。';
+
+        items.push(
+          ['13:30–14:30','出门换换环境，可以散散步、晒晒太阳，或者去咖啡店坐一会儿。'],
+          ['14:30–15:00','找一个舒服的位置坐下来、喝点水，也可以处理一点多邻国，准备进入课程。'],
+          ['15:00–16:00','课程推进：我先讲解方法框架与设计，再一起讨论现有问题和改进方向，最后整理出今天的具体结论。'],
+          ['16:00–16:10','如果讨论顺利、状态也足够，再简单确认后续的具体分工；否则今天先停在已经形成的结论这里。'],
+          ['17:00–18:00','吃晚饭，之后休息一会儿。'],
+          ['18:30–20:00', uncomfortable
+            ? '到傍晚再判断。如果腰酸、腹痛、乏力或情绪很低，就直接取消；如果明显舒服了，再选择很轻量的活动。'
+            : '想去时，可以在轻量健身或合适的舞蹈课里选一个；不追求强度，也不因为昨晚吃过或运动过而补偿。'],
+          ['20:30–21:30','做手账或一起看剧，让晚上慢慢安静下来。'],
+          ['21:30–22:00','泡脚、洗澡和简单收拾。'],
+          ['23:00–23:30','上床准备睡觉。']
+        );
+        duo = '上午可以先完成一小段；如果晚上去健身，再放到热身、有氧或休息间隙继续。当天累计不超过 1 小时。';
+        movementText = '晚上只是保留一个可选出口，不是今天必须完成的安排。经期不舒服或昨晚健身后的疲惫没有恢复，就直接休息。';
+      }
+
+      if(movement === 'rest'){
+        title = '今天走“留在自己的节奏里 + 有一个具体产出”路线';
+        reason = uncomfortable
+          ? '身体不舒服时，今天休息不是放弃。课程只推进一个清晰的小结果，其余时间以恢复为主。'
+          : '即使身体还可以，今天也可以主动把时间留给自己的事情，不一定安排运动。';
+
+        items.push(
+          ['13:30–14:30','出门换换环境，不把它当作运动任务。可以去附近走一走，或者直接找一家咖啡店安静坐着。'],
+          ['14:30–15:00','休息、喝点水，也可以处理一点多邻国，准备进入课程。'],
+          ['15:00–16:00','课程推进：我先讲解方法框架与设计，再一起讨论现有问题和改进方向，最后整理出今天的具体结论。'],
+          ['16:00–16:10','如果讨论顺利、状态也足够，再简单确认后续的具体分工；否则今天先停在已经形成的结论这里。'],
+          ['17:00–18:00','吃晚饭，选择热乎、舒服的食物。'],
+          ['18:30–21:30','完整留作恢复时间：做手账、看剧、休息，不再临时加入运动任务。'],
+          ['21:30–22:00','泡脚、洗澡和简单收拾。'],
+          ['23:00–23:30','上床准备睡觉。']
+        );
+        duo = '今天可以把多邻国拆开完成：上午先做一段，下午出门后再补一段，累计完成当天打卡即可。';
+        movementText = '今天已经选择不安排运动，晚上不再临时追加健身、舞蹈或爬山。完成课程讨论和多邻国，就已经有了具体推进。';
+      }
+
+      return {title, reason, items, duo, movementText};
+    }
+
+    function render(){
+      const p = getPlan();
+      planTitle.textContent = p.title;
+      planReason.textContent = p.reason;
+      timeline.innerHTML = p.items.map(([t,w])=>`
+        <div class="item"><div class="time">${t}</div><div class="what">${w}</div></div>
+      `).join('');
+      duoNote.textContent = p.duo;
+      movementNote.textContent = p.movementText;
+      resultCard.classList.add('show');
+      setTimeout(()=>resultCard.scrollIntoView({behavior:'smooth',block:'start'}),80);
+      copyStatus.textContent = '';
+    }
+
+    makePlan.addEventListener('click',render);
+
+    document.getElementById('lighterBtn').addEventListener('click',()=>{
+      state.body = 'uncomfortable';
+      state.movement = 'rest';
+
+      document.querySelectorAll('[data-group="body"]').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('[data-group="movement"]').forEach(x=>x.classList.remove('active'));
+
+      document.querySelector('[data-group="body"][data-value="uncomfortable"]').classList.add('active');
+      document.querySelector('[data-group="movement"][data-value="rest"]').classList.add('active');
+
+      makePlan.disabled = false;
+      render();
+    });
+
+    document.getElementById('copyBtn').addEventListener('click',async()=>{
+      const p = getPlan();
+      const text = `今天建议：${p.title}\n${p.items.map(([t,w])=>`${t}：${w}`).join('\n')}\n课程目标：15:00–16:00，先讲解方法框架和设计，再一起讨论问题与改进，最后记录具体结论；结束后状态足够时再决定后续分工。\n多邻国：${p.duo}\n运动说明：${p.movementText}`;
+      try{
+        await navigator.clipboard.writeText(text);
+        copyStatus.textContent='已经复制，可以直接发到聊天里。';
+      }catch(e){
+        copyStatus.textContent='浏览器没有允许复制，可以长按页面内容手动复制。';
+      }
+    });
+  </script>
+</body>
+</html>
